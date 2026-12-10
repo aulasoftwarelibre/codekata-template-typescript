@@ -35,5 +35,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Lint, type-check and test
-        run: pnpm run ci
+      - name: Lint and type-check
+        run: pnpm run check --format github
+
+      - name: Test
+        run: pnpm run test:ci
