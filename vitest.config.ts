@@ -5,6 +5,9 @@ export default defineConfig({
     coverage: { provider: 'v8' },
     include: ['src/**/*.spec.ts'],
     mockReset: true,
-    reporters: ['verbose'],
+    reporters:
+      process.env.GITHUB_ACTIONS === 'true'
+        ? ['verbose', 'github-actions']
+        : ['verbose'],
   },
 })
