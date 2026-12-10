@@ -1,6 +1,6 @@
 # codekata-template-typescript
 
-This is the code kata template for TypeScript created by [Aula de Software Libre de la Universidad de Córdoba](https://www.uco.es/aulasoftwarelibre/)
+This is the code kata template for TypeScript created by [Aula de Software Libre de la Universidad de Córdoba](https://www.uco.es/aulasoftwarelibre/).
 
 You can use this repository as a template or open it directly by clicking here:
 
@@ -10,12 +10,10 @@ Codespaces installs all dependencies automatically. If you prefer to install loc
 
 ## Local installation
 
-You need Node.js 24 or later. Enable `pnpm` if you don't have it yet:
+You need [mise](https://mise.jdx.dev/), which installs the Node.js and pnpm versions pinned in `mise.toml`. [Install it and activate it in your shell](https://mise.jdx.dev/getting-started.html), then run in the project folder:
 
-    corepack enable
-
-Then, in the project folder, run:
-
+    mise trust
+    mise install
     pnpm install
 
 After that you will be ready to code.
@@ -24,16 +22,12 @@ After that you will be ready to code.
 
 | Command | What it does |
 | --- | --- |
-| `pnpm test` | Runs the tests in watch mode |
-| `pnpm test:ci` | Runs the tests once |
+| `pnpm run test` | Runs the tests in watch mode |
+| `pnpm run test:ci` | Runs the tests once |
 | `pnpm run check` | Checks format, lint rules and types without changing anything |
 | `pnpm run fix` | Fixes format and lint issues automatically |
 | `pnpm run all` | Runs `fix` and then the tests once |
 | `pnpm run ci` | Runs `check` and then the tests once (what GitHub Actions does) |
-
-## Editor
-
-Install the recommended extensions (VS Code suggests them when you open the project). The [Vitest extension](https://marketplace.visualstudio.com/items?itemName=vitest.explorer) shows the test tree and lets you run and debug tests from the editor.
 
 ## Editor
 
@@ -44,4 +38,4 @@ Install the recommended extensions (VS Code suggests them when you open the proj
 - Code lives in `src/`. Each test sits next to the code it tests and is named `*.spec.ts`.
 - Tests use `it(...)` from [Vitest](https://vitest.dev/).
 - Functions are declared with `function`; arrow functions are for callbacks.
-- Linting and formatting use [Ultracite](https://www.ultracite.ai/) with [Oxlint](https://oxc.rs/docs/guide/usage/linter) and [Oxfmt](https://oxc.rs/docs/guide/usage/formatter), including type checking. A `pre-commit` hook (Lefthook) runs `pnpm run fix` on staged files.
+- Linting and formatting use [Ultracite](https://www.ultracite.ai/) with [Oxlint](https://oxc.rs/docs/guide/usage/linter) and [Oxfmt](https://oxc.rs/docs/guide/usage/formatter), including type checking. A `pre-commit` hook (Lefthook) runs `pnpm run fix` when you commit code or config files and stages what it fixes.
