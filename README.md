@@ -26,7 +26,9 @@ Commit your work first, then pick a kata from the [catalog](https://github.com/a
     mise run kata fizzbuzz              # start a kata
     mise run kata bowling baby-steps    # add one or more constraints
 
-Each kata gets its own branch, created from `main`, with the instructions (in Spanish) in `KATA.md`. Use `git switch` to go back to a previous one.
+Each kata gets its own branch, created from `main`, with the instructions in `KATA.md`. Use `git switch` to go back to a previous one.
+
+The instructions are in Spanish if your system is, and in English otherwise. Set `CODEKATA_LANG` to `en` or `es` to choose.
 
 ## Commands
 
