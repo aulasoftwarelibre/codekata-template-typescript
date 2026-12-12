@@ -18,6 +18,16 @@ You need [mise](https://mise.jdx.dev/), which installs the Node.js and pnpm vers
 
 After that you will be ready to code.
 
+## Start a kata
+
+Commit your work first, then pick a kata from the [catalog](https://github.com/aulasoftwarelibre/codekata-catalog):
+
+    mise run kata                       # choose from a menu
+    mise run kata fizzbuzz              # start a kata
+    mise run kata bowling baby-steps    # add one or more constraints
+
+Each kata gets its own branch, created from `main`, with the instructions (in Spanish) in `KATA.md`. Use `git switch` to go back to a previous one.
+
 ## Commands
 
 | Command | What it does |
