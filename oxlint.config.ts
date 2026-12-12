@@ -27,6 +27,8 @@ export default defineConfig({
     },
   ],
   rules: {
+    // Allows simple first TDD steps like `return 0`
+    'class-methods-use-this': 'off',
     'func-style': ['error', 'declaration'],
   },
 })
