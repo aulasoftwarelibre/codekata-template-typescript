@@ -33,10 +33,13 @@ jobs:
           restore-keys: pnpm-${{ runner.os }}-
 
       - name: Install dependencies
+        id: install
         run: pnpm install
 
       - name: Lint and type-check
         run: pnpm run check --format github
 
+      # Runs even if the previous check fails, to report all errors at once
       - name: Test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: pnpm run test:ci
