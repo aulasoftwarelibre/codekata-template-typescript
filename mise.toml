@@ -1,3 +1,26 @@
 [tools]
 node = "26"
 pnpm = "12"
+
+[tasks.kata]
+description = "Start a kata from the catalog"
+tools = { gum = "2" }
+raw = true
+quiet = true
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Set CODEKATA_CATALOG to use a local copy of the catalog
+catalog="${CODEKATA_CATALOG:-}"
+if [[ -z "$catalog" ]]; then
+  catalog="${XDG_CACHE_HOME:-$HOME/.cache}/codekata-catalog"
+  if [[ -d "$catalog" ]]; then
+    git -C "$catalog" pull --quiet --ff-only || echo "Could not update the catalog, using the cached copy" >&2
+  else
+    git clone --quiet --depth 1 https://github.com/aulasoftwarelibre/codekata-catalog.git "$catalog"
+  fi
+fi
+
+exec "$catalog/bin/kata" typescript "$@"
+'''
